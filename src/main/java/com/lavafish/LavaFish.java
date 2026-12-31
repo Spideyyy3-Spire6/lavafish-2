@@ -16,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.component.SwingAnimation;
 
 import java.util.Random;
 
@@ -198,7 +199,7 @@ public class LavaFish implements ClientModInitializer {
 
     private void use(Minecraft client) {
         client.gameMode.useItem(client.player, InteractionHand.MAIN_HAND);
-        client.player.swing(InteractionHand.MAIN_HAND);
+        client.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
     }
 
     private void msg(Minecraft client, String s) {
