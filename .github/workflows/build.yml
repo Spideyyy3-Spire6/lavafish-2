@@ -15,12 +15,12 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
 
       - name: Build
-        run: chmod +x gradlew && ./gradlew build --no-daemon
-
+        run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: lavafish-jar
